@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme ="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Website Layout</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!--OUR MAIN CSS-->
+    <link href="./assests/CSS/style.css" rel="stylesheet">
+</head>
+</head>
+<body>
+     <!--OUR MAIN CONTENT GOES HERE-->
+      <!--OUR APP SHELL-->
+     <div class="app-container">
+
+        <aside class="sidebar">
+
+            <!-- Brand Logo -->
+             <a href="#" class="brand-logo">
+                <i class="ph-bold ph-instagram-logo" ></i>
+                <span>Instagram</span>
+             </a>
+             
+             <!-- User Profile Card -->
+              <div class="user-profile-card">
+                <div class="user-avatar-wrapper">
+                    <img src="assests/images/jminstadp.jpeg" class="user-avatar"/>
+                </div>
+                <h2 class="user-name">Park Jimin</h2>
+                <span class="user-handle">@J.M</span>
+              
+
+              <!-- the 3 stats row (POST/FOLLOWERS/FOLLOWING)      -->
+
+               <div class="profile-stats">
+
+                <div class="stats-item">
+                    <span class="item-value">472</span>
+                    <span class="item-label">Posts</span>
+                </div>
+                <div class="stats-item">
+                    <span class="item-value">14.5k</span>
+                    <span class="item-label">Followers</span>
+                </div>
+                <div class="stats-item">
+                    <span class="item-value">228</span>
+                    <span class="item-label">Following</span>
+                </div>
+
+               </div>
+                
+               <p class="user-bio">Park Jimin <br>Singer | Dancer | Model</p>
+
+               </div>
+
+               <!-- Story  Highlights -->
+                <div class="highlight-section">
+                    <h3 class="hightlight-title">Story Highlights</h3>
+
+                    <div class="highlights-container">
+
+                        <div class="highlight-item">
+                            <div class="highlight-ring">
+                                <i class="ph ph-plus highlight-add"></i>
+                            </div>
+                            <span class="highlight-label">New</span>
+                        </div>
+
+                        <div class="highlight-item">
+                            <div class="highlight-ring">
+                              <img src="assests/images/download (3).jpeg" alt="Shooting" class="highlight-img">
+                            </div>
+                            <span class="highlight-label">Shooting</span>
+                        </div>
+
+                        <div class="highlight-item">
+                            <div class="highlight-ring">
+                               <img src="assests/images/Jimin in Paris.jpeg" alt="Paris" class="highlight-img">
+                            </div>
+                            <span class="highlight-label">Paris</span>
+                        </div>
+
+                        <div class="highlight-item">
+                            <div class="highlight-ring">
+                                <img src="assests/images/Jimin.jpeg" alt="Modeling" class="highlight-img">
+                            </div>
+                            <span class="highlight-label">Modeling</span>
+                        </div>
+
+                        <div class="highlight-item">
+                            <div class="highlight-ring">
+                                <img src="assests/images/jm gym.jpeg" alt="Gym" class="highlight-img">
+                            </div>
+                            <span class="highlight-label">Gym</span>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <!-- Sidebar navigation menu -->
+
+                <nav class="nav-menu">
+
+                    <a href="#" class="nav-item active">
+                        <i class="ph-fill ph-house"></i>
+                        <span>Feed</span>
+                    </a>
+                     <a href="#" class="nav-item ">
+                        <i class="ph ph-compass"></i>
+                        <span>Explore</span>
+                    </a>
+                     <a href="#" class="nav-item ">
+                        <i class="ph ph-film-strip"></i>
+                        <span>Reels</span>
+                    </a>
+                     <a href="#" class="nav-item ">
+                        <i class="ph ph-gear"></i>
+                        <span>Settings</span>
+                    </a>
+                     <a href="#" class="nav-item " id="logoutBtn">
+                        <i class="ph ph-sign-out"></i>
+                        <span>Logout</span>
+                    </a>
+                </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-container">
+
+            <div class="mobile-top-header">
+                <button class="mobile-action-btn" id="mobileCreateBtn">
+                    <i class="ph-bold ph-plus"></i>
+                </button>
+                <div class="mobile-logo">Instagram</div>
+                <button class="mobile-action-btn" id="mobileThemeToggleBtn">
+                    <i class="ph ph-moon" id="mobileThemeIcon"></i>
+                </button>
+            </div>
+
+            <!-- HEADER (Search + Actions) -->
+
+            <header class="top-header">
+                <!-- Search bar -->
+                <div class="search-box">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" class="search-input" id="search-Input"
+                    placeholder="Search creators, photos, tags...">
+                </div>
+
+                <!-- Actions -->
+                 <div class="header-actions">
+
+                    <button class="icon-btn" id="themeToggleBtn" title="Toggle Theme">
+                        <i class="ph ph-moon" id="themeIcon"></i>
+                    </button>
+                      <button class="icon-btn"  title="Notifications">
+                        <i class="ph ph-bell" ></i>
+                        <span class="badge-dot"></span>
+                    </button>
+                      <button class="icon-btn"  title="Direct Messages">
+                        <i class="ph ph-chat-circle-dots"></i>
+                    </button>
+                      <button class="btn-create-post" id="openCreatePostModal" title="Toggle Theme">
+                        <i class="ph-bold ph-plus" ></i>
+                        <span>Create a post</span>
+                    </button>
+                 </div>
+            </header>
+
+            <!-- STORIES SECTION -->
+             <section class="stories-section">
+                <h2 class="stories-title">Stories</h2>
+                <div class="stories-flex">
+
+               <!-- ALL THE STORY  -->
+                
+                </div>
+             </section>
+
+
+              <!-- THE FEEDS -->
+         <section class="feed-section">
+             <h2 class="section-title">Feed</h2>
+             <div class="feed-grid" id="feedGrid">
+                <!-- all the feeds card will come here -->
+             </div>
+         </section>
+
+        </main>
+               
+
+       
+
+     </div>
+
+     <!-- MOBILE BOTTON NAV: A fixed flexbox pinned to the bottom of the viewport on a small screen -->
+      <div class="mobile-bottom-nav">
+        <button class="mobile-nav-button active">
+            <i class="ph-fill ph-house"></i>
+        </button>
+         <button class="mobile-nav-button ">
+            <i class="ph ph-film-strip"></i>
+        </button>
+         <button class="mobile-nav-button ">
+            <i class="ph ph-paper-plane"></i>
+            <span class="nav-badge"></span>
+        </button>
+         <button class="mobile-nav-button ">
+            <i class="ph ph-magnifying-glass"></i>
+        </button>
+         <button class="mobile-nav-button ">
+          <img src="assests/images/jminstadp.jpeg" class="nav-avatar" alt="profile"/>
+        </button>
+      </div>
+
+    <!--OUR MAIN JS-->
+    <script src="./assests/JS/script.js"></script>
+</body>
+</html>

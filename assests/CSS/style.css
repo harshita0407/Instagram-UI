@@ -1,0 +1,1086 @@
+/*=========================== CSS VARIABLES & THEMING ===========================*/
+
+:root {
+    /*--- Backgrounds & Surfaces ---*/
+    --bg-app: #f8f9fc; /* the page's base background */
+    --bg-card: #ffffff; /* cards, sidebar, modals */
+    --bg-hover: #f1f5f9; /* hover/active background */
+    --bg-input: #f1f5f9; /* form inputs */
+
+    /*--- Text colors ---*/
+    --text-main: #0f172a; /* primary/dark text */
+    --text-muted: #64748b; /* secondary text (usernames, captions) */
+    --text-light: #94a3b8; /* faint text / placeholder icons */
+    --border-color: #e2e8f0;
+
+     /*--- Brand gradients & accents ---*/
+    --primary-gradient: linear-gradient(135deg, #ff512f 0%, #dd2476 100%);
+    --story-gradient: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    --accent-pink: #e11d48;
+    --accent-blue: #3b82f6;
+    --accent-green: #10b981;
+
+    /*--- Layout Tokens ---*/
+    --sidebar-width: 280px;
+    --card-radius: 20px;
+
+    /*--- Shadows ---*/
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.03);
+    --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 20px 30px -10px rgba(0, 0, 0, 0.1);
+
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); /* A single reusable transition timing so
+                                                           every hover/animation across the whole site feels consistent */
+   
+}
+
+  /*--- Dark Mode ---*/
+[data-theme="dark"] {
+    --bg-app: #0b0b17;
+    --bg-card: #151c28;
+    --bg-hover: #1e293b;
+    --bg-input: #1e293b;
+
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-light: #64748b;
+    --border-color: #1e293b;
+
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 20px 30px -10px rgba(0, 0, 0, 0.4);
+}
+
+/*================================================================
+  CSS RESET & BASE STYLES
+  ================================================================
+  Every browser ships its own default spacing/styling for elements. A
+  "reset" wipes those inconsistent defaults so we start from a
+  predictable blank canvas.
+  ================================================================*/
+
+/* The universal selector "*" targets EVERY element on the page. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* padding & border are now INCLUDED in an element's declared width, instead of
+                               adding to it. This one line prevents 90% of "WHY IS MY LAYOUT OVERFLOWING" bugs. */
+
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body{
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    transition: var(--transition); /* smooth color fade when the theme toggles*/
+    overflow-x: hidden; /* guards against accidental horizontal scrollbars*/
+    width: 100vw;
+    min-height: 100vh;
+}
+
+/* We strip all native <button> styling (borders, background) so every button on this
+   page looks exactly the way we design it, not the way browser wants to draw it */
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* Kill the blue color + underline browers put on <a> by default  */
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover; /* object-fit: cover keeps every image's aspect ratio while filling its box
+                         (no squishing/stretching). This is critical for a photo-grid app like this */
+}
+
+/*--- Custom Slim Scrollbar (webkit browers :edge/chrome/safari)so scroll areas feel native to
+ the design instead of using the chunky default OS scrollbar---*/
+    ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--text-light);
+        border-radius: 10px;
+    }
+
+    /*================================================================
+  THE STRUCTURAL LAYOUT "APP SHELL" CSS GRID + FLEXBOX SKELETON
+  ================================================================
+  We will be creating a two column layout with CSS GRID, by splitting
+  the page into exactly two regions, later, inside each region, we'll
+  reach for FLEXBOX to arrange things in a single row/column. That's the general 
+  rule of thumb:Grid for the big layout, flexbox for the content inside it.
+  ================================================================
+*/
+
+
+.app-container{
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr; /* Two columns:a fixed with sidebar, then '1fr'
+                                                      which means "take up every remaing fraction of space
+                                                     left over"*/
+    min-height: 100vh;
+    width: 100%;                                                 
+
+}
+
+/* ------ Sidebar CSS----------- */
+
+.sidebar{
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-card);
+    height: 100vh;
+    border-right: 1px solid var(--border-color);
+    padding: clamp(20px, 2.5vw, 32px) clamp(16px, 1.8vw, 24px);
+    /* Note: ob clamp() its a single css function that gives us
+    Fluid , responsive sizing without writing extra media queries
+    Its says "scale with the viewport(2.5vw), but never go below 20px and
+    never go above 32px. This is a modern replacement for a lot of the media-query
+    based sizing you may learn before"*/
+    position: sticky;
+    top: 0;
+    /* position: sticky + top: 0 keeps the sidebar pinned in the place while the Main Content areas scroll 
+    independently */
+    overflow-y: auto;
+    z-index: 100;
+    transition: var(--transition);
+}
+
+
+/* ---------------Brand Logo CSS----------------- */
+.brand-logo{
+    display: flex;
+    align-items: center;/*vertically center icon + text*/
+    gap: 12px; /*modern spacing between flex children, no more right hacks*/
+    margin-bottom: clamp(20px ,2vw, 28px);
+}
+
+.brand-logo i {
+    font-size: clamp(24px, 2vw, 28px);
+    color: #e1306c;
+}
+
+.brand-logo span {
+    font-size: clamp(1.25rem, 1.5vw, 1.5rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /*gradient text "trick: paint a gradient as the background then 
+    clip that background at the shape of the text itself and make the 
+    text fill transperent so the gradient shows through it" */
+}
+
+/* ---------------User Profile Card CSS----------------- */
+.user-profile-card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.user-avatar-wrapper{
+    position: relative;
+    margin-bottom: 12px ;
+}
+
+.user-avatar{
+    width: clamp(70px, 6vw, 84px);
+    height: clamp(70px, 6vw, 84px);
+    border-radius: 50%;
+    box-shadow: var(--shadow-md);
+    border: 3px solid var(--bg-card);
+}
+
+.user-name{
+    font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.3;
+}
+
+.user-handle{
+     font-size: clamp(0.75rem, 0.9vw, 0.85rem);
+     color: var(--text-muted);
+     margin-top: 2px;
+}
+/* ---------------User Profile Stats CSS----------------- */
+.profile-stats{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin: 18px 0 14px;
+    padding: 0 4px;
+}
+
+.stats-item{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.item-value{
+    font-size: clamp(0.875rem, 1vw, 0.95rem);
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.item-label{
+    font-size: clamp(0.65rem, 0.8vw, 0.75rem);
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.user-bio{
+    font-size: clamp(0.75rem, 0.85vw, 0.825rem);
+    color: var(--text-muted);
+    line-height: 1.45;
+    max-width: 230px;
+}
+
+/* -----------Hightlight Section-------------- */
+
+.highlight-section{
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-color);
+    width: 100%;
+}
+
+.hightlight-title{
+    font-size: clamp(0.8rem, 0.9vw, 0.85rem);
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.highlights-container{
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+}
+
+.highlight-item{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    flex-shrink: 0; /*stops flex items from being squished smaller 
+    than their content when the row is scrollabel*/
+}
+
+.highlight-ring{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border:1px solid var(--border-color);
+    padding: 2px;
+    background-color: var(--bg-hover);
+    transition: var(--transition);
+}
+
+.highlight-item:hover .highlight-ring{
+    border-color: var(--text-muted);
+    transform: scale(1.05);
+}
+.highlight-add{
+    font-size: 18px;
+    color: var(--text-muted);
+}
+
+.highlight-label{
+    font-size: clamp(0.65rem, 0.75vw, 0.75rem);
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.highlight-img{
+    width: 100%;
+    height: 100%;
+    border-radius: 100%;
+}
+
+/* ----Sidebar navigation menu ------ */
+
+.nav-menu{
+ display: flex;
+ flex-direction: column;
+ gap: 6px;
+ margin-top: 20px;
+ flex-grow: 1; /*fills remaing vertical spaces so items below (e.g logout) sit lower on tall screens */
+}
+
+.nav-item{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    color: var(--text-muted);
+    font-size: clamp(0.85rem, 0.95vw, 0.925rem);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.nav-item i {
+    font-size: clamp(20px, 1.5vw, 22px);
+}
+
+.nav-item:hover, .nav-item.active{
+    background-color: var(--bg-hover);
+    color: var(--text-main);
+}
+
+.nav-item.active{
+    font-weight: 700;
+}
+
+.nav-item.active i{
+    color: #e1306c;
+}
+
+/* ------------------- MAIN CONTENT CSS------------------------ */
+
+.main-container{
+    padding: clamp(16px, 2.2vw , 36px);
+    overflow-y: auto;
+    width: 100%;
+}
+
+/* this two declared here because they visually belong next to the siderbar/ nav discussion
+they intentionally stay hidden untill phase 7(Resonsiveness) Turns on for
+small screens with display: flex inside a media query*/
+
+.mobile-top-header, .mobile-bottom-nav{
+ display: none;
+}
+
+.top-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /*search bar in left and header actions on the right*/
+    gap: 20px;
+    margin-bottom: clamp(20px, 2vw, 32px);
+    width: 100%;
+}
+
+.search-box{
+    position: relative;/*lets us absolutely position the magnifying glass icon inside it*/
+    width: clamp(240px , 30vw ,420px);
+}
+
+.search-box i{
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    font-size: 18px;
+}
+
+.search-input{
+    width: 100%;
+    padding: 12px 16px 12px 44px;
+    border-radius: 30px;
+    border: 1px solid transparent;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    font-size: clamp(0.8rem, 0.9vw, 0.875rem);
+    outline: none;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.search-input:focus{
+    border-color: var(--text-light);
+    background-color: var(--bg-card);
+}
+
+.header-actions{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.icon-btn{
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: var(--bg-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-main);
+    font-size: 20px;
+    box-shadow: var(--shadow-sm);
+    position: relative; /*anchors the notification dot below*/
+    transition: var(--transition);
+}
+
+.icon-btn:hover{
+    background-color: var(--bg-hover);
+    transform: translateY(-2px); /*subtle lift on hover*/
+}
+
+.badge-dot{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-pink);
+    border-radius: 50%;
+    border: 1px solid var(--bg-card); /*border matches the background so it looks like cutout*/
+}
+
+.btn-create-post{
+    background: var(--primary-gradient);
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: clamp(0.8rem, 0.9vw, 0.875rem);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px  18px rgba(221, 36, 118, 0.35);
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.btn-create-post:hover{
+    transform: translateY(-2px);
+     box-shadow: 0 8px  24px rgba(221, 36, 118, 0.45);
+}
+
+/* STORIES SECTION CSS */
+.stories-section{
+    margin-bottom: clamp(20px, 2.5vw, 36px);
+    width: 100%;
+   
+}
+
+.stories-title{
+    font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    letter-spacing: -0.3px;
+}
+
+.stories-flex{
+    display: flex;
+    gap: clamp(14px, 1.5vw, 22px);
+    overflow-x: auto;
+    padding: 6px 4px 14px 4px;
+    width: 100%;
+}
+
+.story-card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.story-ring-container{
+    position: relative;
+    padding: 3px;
+    border-radius: 50%;
+    background-color: var(--story-gradient);
+     transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+}
+.story-ring-container.your-story{
+background-color: transparent;
+border: 2px dashed var(--text-light);
+padding: 2px;
+}
+
+.story-avatar{
+    width: clamp(54px , 5vw, 68px);
+    height: clamp(54px , 5vw, 68px);
+    border-radius: 50%;
+    border: 3px solid var(--bg-card);
+    background-color: var(--bg-card);
+    transition: transform 0.3s ease;
+}
+
+.story-add-badge{
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    background-color: var(--accent-blue);
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--bg-card);
+    font-size: 13px;
+    transition: transform 0.3s ease;
+}
+
+.story-card:hover{
+    transform: translateY(-4px);
+}
+
+.story-card:hover .story-ring-container{
+    transform: scale(1.08) rotate(4deg);
+    box-shadow: 0 10px 24px -4px rgba(225, 48, 108, 0.45);
+}
+
+.story-card:hover .story-avatar{
+    transform: scale(1.03);
+}
+
+.story-username{
+    font-size: clamp(0.7rem, 0.8vw, 0.775rem);
+    font-weight: 600;
+    color: var(--text-main);
+    max-width: 76px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;/*long username get cut off with "..." instead
+     of wrapping and breaking the layout*/
+    text-align: center;
+    transition: color 0.25s ease;
+}
+
+.story-card:hover .story-username{
+    color: #e1306c;
+}
+
+.story-ring-container.useen{
+    background: var(--story-gradient);
+}
+
+.story-live-badge{
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);/*centers the badge horizontally, regardless of it own width*/
+    background: linear-gradient(135deg , #e11d48, #be123c);
+    font-size: 9px;
+    color: white;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 8px;
+    border: 2px solid var(--bg-card);
+    letter-spacing: 0.5px;
+}
+
+
+
+/* ==============================FEED GRID & POST CARD=================================== */
+
+.feed-section{
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.feed-grid{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /*repeat(4,1fr = give me 4 columns, each exactly
+    the same fractional width. the is the cleanest way to build an even N-column photo grid*/
+    gap: clamp(16px, 1.5vw, 24px);
+    width: 100%;
+}
+
+.post-card{
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-card);
+    border-radius: var(--card-radius);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    width: 100%;
+    transition: var(--transition);
+}
+
+.post-card:hover{
+     box-shadow: var(--shadow-md);
+     transform: translateY(-4px);
+}
+
+.post-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: clamp(10px, 1vw, 14px);/*author info on the left , follow/more on the right*/
+}
+
+.post-author{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+}
+.author-avatar{
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+}
+
+.author-info{
+    display: flex;
+    flex-direction: column;
+}
+
+.author-name{
+    font-size: clamp(0.78rem, 0.88vw, 0.85rem);
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.3;
+}
+
+.post-location{
+  font-size: clamp(0.65rem, 0.75vw, 0.72rem);
+  color: var(--text-muted);
+}
+
+.post-header-actions{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.follow-btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background-color: var(--bg-hover);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.follow-btn:hover{
+    background: var(--border-color);
+}
+.more-btn{
+    color: var(--text-muted);
+    font-size: 18px;
+    padding: 2px;
+    border-radius: 50%;
+}
+
+.more-btn:hover{
+    color: var(--text-main);
+}
+
+.post-image-container{
+    position: relative;
+    background-color: var(--bg-hover);
+    width: 100%;
+    overflow: hidden;
+    /* padding-top: 100%; */
+
+}
+.post-image{
+ position: relative;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ transition: transform 0.4s ease;
+}
+
+.post-card:hover .post-image{
+    transform: scale(1.02);/*subtle zoom in on photo when hovering the whole card*/
+}
+
+.post-content{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: clamp(10px, 1vw, 14px);
+}
+.post-actions{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;/*like/comment/share on the left , bookmark on the far right*/
+}
+
+.action-group{
+ display: flex;
+ align-items: center;
+ gap: 10px;
+}
+.action-icon{
+    font-size: clamp(18px, 1.2vw, 22px);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.action-icon:hover{
+    transform: scale(1.15);
+}
+
+.post-like{
+    font-size: clamp(0.72rem, 0.8vw, 0.8rem);
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.4;
+}
+.post-caption{
+    font-size: clamp(0.72rem, 0.8vw, 0.8rem);
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
+.caption-more{
+    color: var(--text-light);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/*----------------------------Mobile top header-------------------------------- */
+
+.mobile-top-header .mobile-logo{
+    font-size: 24px;
+    font-weight: 800;
+    font-family: 'Plus Jakata Sans', sans-serif;
+    letter-spacing: -0.5px;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+}
+
+.mobile-top-header .mobile-action-btn{
+    font-size: 24px;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* MOBILE BOTTOM NAV CSS */
+
+.mobile-nav-button{
+    font-size: 24px;
+    color: var(--text-main);
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 8px;
+}
+.mobile-nav-button .nav-avatar{
+    font-size: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid var(--text-main);
+}
+
+.mobile-nav-button .nav-badge{
+    position: absolute;
+    top: 6px;
+    height: 8px;
+    right: 6px;
+    width: 8px;
+    background-color: var(--accent-pink);
+    border-radius: 50%;
+    border: 1.5px solid var(--bg-card);
+}
+
+/* ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+/* MAKING IS RESPONSIVE - MEDIA QURIES */
+/* ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+we use exactly 3 breakpoints
+ 1480px -> feed grid drop from 4 to 3 columns
+ 1024px  -> Tablet : sidebar collapse to icon rail, feed grid drops to 2 columns 
+ 640px  -> phone : sidebar disappears entirely , replaced by the mobile top header
+  + mobile botton nav,feed grid drop from 2 to 1 single column, and stacks vertically 
+  of side by side 
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+
+ /* breakpoint 1: large laptop/narrow desktop */
+
+ @media (max-width:1480px) {
+    .feed-grid{
+        grid-template-columns: repeat(3,1fr); /*this is all it takes to reflow the entire feed.
+                                               grid recalculates every cards size and position for  us
+                                               automatically*/
+    }
+ }
+
+ /* breakpoint 2: Tablets */
+ @media  (max-width:1024px){
+    .app-container{
+        grid-template-columns: 80px 1fr;/* sidebar shrink from 280px to 80px slim "icon rail"*/
+    }
+
+    .feed-grid{
+        grid-template-columns: repeat(2, 1fr);
+    }
+    /*lets hide all the text label next to icon on sidebar*/
+    .brand-logo span, .user-profile-card, .highlight-section, .nav-item span{
+        display: none;
+    }
+    .sidebar{
+        padding: 20px 12px;
+        align-items: center;/*re-centers the now icon only content*/
+    }
+    .nav-item{
+        justify-content: center;
+        padding: 12px;
+    }
+ }
+
+ /* breakpoint 3: phone */
+ @media (max-width:640px){
+    /* collapse the 2 column page grid into single column,
+     sidebar is replaced with mobile top header and mobile bottom nav */
+     .app-container{
+        grid-template-columns:1fr;
+     }
+     
+     .sidebar{
+        display: none;
+     }
+
+     .top-header{
+        display: none;/*the desktop search + actions header
+         is swapped out for .mobile-top-header*/
+     }
+    .mobile-top-header{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 18px;
+        background-color: var(--bg-card);
+        position: sticky;
+        top: 0;
+        z-index: 99;
+        margin-bottom: 16px;
+    }
+
+    .main-container{
+        padding: 0 12px 80px 12px;
+        min-width: 0;
+    }
+    .stories-section{
+        margin-top: 8px;
+        margin-bottom: 24px;
+    }
+
+    .section-title{
+       display: none; /*"feed" "stories" heading feel redundant on a compact mobile layout*/
+    }
+
+    .feed-grid{
+        grid-template-columns: 1fr; /*single column = classic mobile feed*/
+    }
+
+    .mobile-bottom-nav{
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 60px;
+        background-color: var(--bg-card);
+        border-top: 1px solid var(--border-color);
+        justify-content: space-around;
+        align-items: center;
+        z-index: 999;
+        backdrop-filter: blur(12px);
+    }
+
+     .mobile-nav-button.active i{
+        color: #e1306c;
+     }
+ }
+
+
+
+/* ================= RESPONSIVE SAFEGUARDS ================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.app-container {
+    min-width: 0;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.main-container {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.feed-grid,
+.post-card,
+.post-image-container {
+    min-width: 0;
+}
+
+.post-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.stories-flex,
+.highlights-container {
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+/* Smaller tablets and large phones */
+@media (max-width: 768px) {
+    .app-container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .main-container {
+        padding: 20px;
+    }
+
+    .feed-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .top-header {
+        gap: 12px;
+    }
+
+    .search-box {
+        width: min(100%, 360px);
+    }
+}
+
+/* Phones */
+@media (max-width: 640px) {
+    .main-container {
+        padding: 0 12px 76px;
+    }
+
+    .feed-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .post-card {
+        width: 100%;
+    }
+
+    .post-image {
+        aspect-ratio: 4 / 5;
+    }
+
+    .stories-flex {
+        gap: 14px;
+        overflow-x: auto;
+    }
+
+    .story-avatar {
+        width: 58px;
+        height: 58px;
+    }
+
+    .mobile-top-header {
+        width: 100%;
+    }
+
+    .mobile-bottom-nav {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+    .main-container {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .post-header {
+        gap: 6px;
+    }
+
+    .post-author {
+        gap: 7px;
+        min-width: 0;
+    }
+
+    .author-info {
+        min-width: 0;
+    }
+
+    .author-name,
+    .post-location {
+        overflow-wrap: anywhere;
+    }
+
+    .follow-btn {
+        padding: 4px 7px;
+        font-size: 10px;
+    }
+
+    .action-group {
+        gap: 8px;
+    }
+}

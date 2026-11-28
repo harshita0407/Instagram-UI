@@ -1,0 +1,81 @@
+       <!-- <article class="post-card">
+                    <div class="post-header">
+                        <div class="post-author">
+                            <img src="assests/images/V.jpeg" alt="tae-post" 
+                            class="author-avatar">
+                            <div class="author-info">
+                                <h4 class="author-name">V</h4>
+                                <span class="post-location">Seoul, South Korea</span>
+                            </div>
+                        </div>
+
+                        <div class="post-header-actions">
+                            <button class="follow-btn">Follow</button>
+                            <button class="more-btn">
+                                <i class="ph ph-dots-three-horizontal"></i>
+    
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div class="post-image-container">
+                        <img src="assests/images/tae-post.jpeg" alt="post photo"
+                        class="post-image">
+                    </div>
+
+                    <div class="post-content">
+                        <div class="post-actions">
+                            <div class="action-group">
+                                <i class="ph ph-heart action-icon"></i>
+                                <i class="ph ph-chat-circle action-icon"></i>
+                                <i class="ph ph-paper-plane-tilt action-icon"></i>
+                            </div>
+                             <i class="ph ph-bookmark-simple action-icon bookmark"></i>
+                        </div>
+                        <div class="post-like">
+                            <i class="ph-fill ph-heart" style="color: #e11d48; vertical-align: middle;"></i>
+                            Like by jin and 2M others
+                        </div>
+                        <p class="post-caption">Thank you for the beautiful memories.</p>
+                    </div>
+                </article> -->
+
+                  <!-- STORIES CARD 1 -->
+                     <!-- <div class="story-card">
+                        <div class="story-ring-container your-story">
+                            <img src="assests/images/jminstadp.jpeg"
+                             class="story-avatar"
+                             alt="Your Story" >
+
+                             <div class="story-add-badge">
+                                <i class="ph-bold ph-plus"></i>
+                             </div>
+                        </div>
+                        <span class="story-username">Your Story</span>
+                     </div> -->
+                     
+                     <!-- STORIES CARD 2 -->
+                     <!-- <div class="story-card">
+                        <div class="story-ring-container useen">
+                            <img src="assests/images/V.jpeg"
+                             class="story-avatar"
+                             alt="V" >
+
+                             <span class="story-live-badge">LIVE</span>
+                        </div>
+                        <span class="story-username">V</span>
+                     </div> -->
+
+                        
+                       <!-- STORIES CARD 15 -->
+                     <!-- <div class="story-card">
+                        <div class="story-ring-container seen">
+                            <img src="assests/images/lisa.jpg"
+                             class="story-avatar"
+                             alt="lisa" >
+
+                            
+                        </div>
+                        <span class="story-username">lalalalisa_m</span>
+                     </div> -->
